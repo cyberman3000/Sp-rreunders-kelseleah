@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExperienceCare™ Survey</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #07111f, #10233f);
+  color: #111827;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 720px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 34px;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.35);
+  animation: fadeIn .45s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.logo-mark {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2563eb, #06b6d4);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.logo-text strong {
+  font-size: 21px;
+  display: block;
+}
+
+.logo-text span {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.badge {
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: 34px;
+  margin: 0 0 14px;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.btn {
+  width: 100%;
+  border: 0;
+  background: #2563eb;
+  color: white;
+  padding: 17px;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 18px;
+}
+
+.btn:hover {
+  background: #1d4ed8;
+}
+
+.hidden {
+  display: none;
+}
+
+.loading {
+  text-align: center;
+}
+
+.spinner {
+  width: 56px;
+  height: 56px;
+  border: 6px solid #e5e7eb;
+  border-top: 6px solid #2563eb;
+  border-radius: 50%;
+  margin: 25px auto;
+  animation: spin .9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.progress {
+  height: 10px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 24px 0;
+}
+
+.progress div {
+  width: 72%;
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #06b6d4);
+}
+
+.question {
+  padding: 22px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.question h3 {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+
+label {
+  display: block;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  padding: 13px 14px;
+  border-radius: 13px;
+  margin: 9px 0;
+  cursor: pointer;
+}
+
+label:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+input {
+  margin-right: 8px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 110px;
+  border: 1px solid #d1d5db;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.footer {
+  margin-top: 22px;
+  color: #6b7280;
+  font-size: 12px;
+  text-align: center;
+}
+
+.success {
+  text-align: center;
+}
+
+.success-icon {
+  width: 70px;
+  height: 70px;
+  background: #dcfce7;
+  color: #166534;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <section class="card" id="intro">
+    <div class="logo">
+      <div class="logo-mark">EC</div>
+      <div class="logo-text">
+        <strong>ExperienceCare™</strong>
+        <span>Premium Customer Experience Program</span>
+      </div>
+    </div>
+
+    <h1>Hei Leah!</h1>
+
+    <p>
+      Vi har nylig registrert at du har mottatt en Premium Experience levert av en av våre sertifiserte kundeveiledere.
+    </p>
+
+    <p>
+      Som en del av vårt interne kvalitetsprogram ønsker vi å evaluere hvordan du opplevde servicen, oppfølgingen og den totale kundeopplevelsen.
+    </p>
+
+    <div class="badges">
+      <div class="badge">🔒 Secure survey</div>
+      <div class="badge">⏱ 45 sekunder</div>
+      <div class="badge">✓ Quality certified</div>
+    </div>
+
+    <p>
+      Kundeveileder: <strong>Oliwer</strong><br>
+      Status: <strong>Opplevelse fullført</strong>
+    </p>
+
+    <button class="btn" onclick="loadSurvey()">Start evaluation</button>
+
+    <div class="footer">
+      ExperienceCare™ · Confidential Customer Feedback · 2026
+    </div>
+  </section>
+
+  <section class="card loading hidden" id="loading">
+    <div class="logo">
+      <div class="logo-mark">EC</div>
+      <div class="logo-text">
+        <strong>ExperienceCare™</strong>
+        <span>Loading secure profile</span>
+      </div>
+    </div>
+
+    <div class="spinner"></div>
+
+    <h2>Laster inn kundeprofil...</h2>
+    <p>Henter relevant opplevelsesdata og kvalitetsskjema.</p>
+  </section>
+
+  <section class="card hidden" id="survey">
+    <div class="logo">
+      <div class="logo-mark">EC</div>
+      <div class="logo-text">
+        <strong>ExperienceCare™</strong>
+        <span>Customer Satisfaction Survey</span>
+      </div>
+    </div>
+
+    <h2>Evaluering av Premium Experience</h2>
+    <p>Vennligst svar ærlig på spørsmålene under.</p>
+
+    <div class="progress"><div></div></div>
+
+    <form onsubmit="submitSurvey(event)">
+
+      <div class="question">
+        <h3>1. Hvordan vil du rangere opplevelsen totalt?</h3>
+        <label><input type="radio" name="q1" required> Under forventning</label>
+        <label><input type="radio" name="q1"> Som forventet</label>
+        <label><input type="radio" name="q1"> Over forventning</label>
+        <label><input type="radio" name="q1"> Eksepsjonell opplevelse</label>
+      </div>
+
+      <div class="question">
+        <h3>2. Hvor komfortabel følte du deg gjennom hele kundeopplevelsen?</h3>
+        <label><input type="radio" name="q2" required> Litt skeptisk i starten</label>
+        <label><input type="radio" name="q2"> Komfortabel</label>
+        <label><input type="radio" name="q2"> Veldig komfortabel</label>
+        <label><input type="radio" name="q2"> Kunne nesten ikke slutte å smile</label>
+      </div>
+
+      <div class="question">
+        <h3>3. Hvordan vil du beskrive kundeveilederens innsats?</h3>
+        <label><input type="radio" name="q3" required> Godkjent</label>
+        <label><input type="radio" name="q3"> Meget god</label>
+        <label><input type="radio" name="q3"> Overraskende imponerende</label>
+        <label><input type="radio" name="q3"> Burde undervise andre kundeveiledere</label>
+      </div>
+
+      <div class="question">
+        <h3>4. Møtte kundeveilederen dine forventninger?</h3>
+        <label><input type="radio" name="q4" required> Litt under forventning</label>
+        <label><input type="radio" name="q4"> Som forventet</label>
+        <label><input type="radio" name="q4"> Over forventning</label>
+        <label><input type="radio" name="q4"> Langt over forventning</label>
+      </div>
+
+      <div class="question">
+        <h3>5. Hvordan opplevde du stemningen under behandlingen?</h3>
+        <label><input type="radio" name="q5" required> Rolig og profesjonell</label>
+        <label><input type="radio" name="q5"> Hyggelig</label>
+        <label><input type="radio" name="q5"> Veldig god kjemi</label>
+        <label><input type="radio" name="q5"> Litt for god kjemi, kanskje</label>
+      </div>
+
+      <div class="question">
+        <h3>6. Var behandlingens varighet tilfredsstillende?</h3>
+        <label><input type="radio" name="q6" required> Kunne vært kortere</label>
+        <label><input type="radio" name="q6"> Passe</label>
+        <label><input type="radio" name="q6"> Kunne gjerne vart lenger</label>
+        <label><input type="radio" name="q6"> Ønsker utvidet pakke neste gang</label>
+      </div>
+
+      <div class="question">
+        <h3>7. Hvor sannsynlig er det at du booker samme kundeveileder igjen?</h3>
+        <label><input type="radio" name="q7" required> Kanskje</label>
+        <label><input type="radio" name="q7"> Ja</label>
+        <label><input type="radio" name="q7"> Absolutt</label>
+        <label><input type="radio" name="q7"> Har allerede vurdert neste booking</label>
+      </div>
+
+      <div class="question">
+        <h3>8. Hvordan opplevde du servicen etter opplevelsen?</h3>
+        <label><input type="radio" name="q8" required> Som forventet</label>
+        <label><input type="radio" name="q8"> Bedre enn forventet</label>
+        <label><input type="radio" name="q8"> Fortsatt imponert</label>
+        <label><input type="radio" name="q8"> Trenger kanskje en oppfølgingssamtale</label>
+      </div>
+
+      <div class="question">
+        <h3>9. Hvor sannsynlig er det at du anbefaler denne kundeveilederen videre?</h3>
+        <label><input type="radio" name="q9" required> 1 til 3</label>
+        <label><input type="radio" name="q9"> 4 til 6</label>
+        <label><input type="radio" name="q9"> 7 til 9</label>
+        <label><input type="radio" name="q9"> 10, selvfølgelig</label>
+      </div>
+
+      <div class="question">
+        <h3>10. Eventuelle kommentarer til kundeopplevelsen</h3>
+        <textarea placeholder="Skriv gjerne en kort kommentar her..."></textarea>
+      </div>
+
+      <button class="btn" type="submit">Send inn evaluering</button>
+    </form>
+  </section>
+
+  <section class="card success hidden" id="thanks">
+    <div class="success-icon">✓</div>
+
+    <h1>Takk, Leah!</h1>
+
+    <p>
+      Din evaluering er mottatt og vil bli gjennomgått av vår kvalitetsansvarlige.
+    </p>
+
+    <p>
+      Saksnummer: <strong>OLI-2026-69420</strong>
+    </p>
+
+    <p>
+      Vi setter stor pris på at du bidrar til å forbedre fremtidige Premium Experiences.
+    </p>
+
+    <div class="footer">
+      ExperienceCare™ · Survey completed successfully
+    </div>
+  </section>
+
+</div>
+
+<script>
+function loadSurvey() {
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("loading").classList.remove("hidden");
+
+  setTimeout(function() {
+    document.getElementById("loading").classList.add("hidden");
+    document.getElementById("survey").classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }, 1800);
+}
+
+function submitSurvey(event) {
+  event.preventDefault();
+  document.getElementById("survey").classList.add("hidden");
+  document.getElementById("thanks").classList.remove("hidden");
+  window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
